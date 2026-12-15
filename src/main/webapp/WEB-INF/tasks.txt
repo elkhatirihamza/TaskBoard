@@ -1,0 +1,10 @@
+1,Préparer le planning,Définir les priorités de la semaine,TODO
+2,Relire le cahier des charges,Vérifier les exigences et les livrables,DOING
+3,Créer la structure Maven,Configurer les dossiers et le packaging, DONE
+4,Modéliser les tâches,Ajouter les champs nom, description et statut,TODO
+5,Configurer Faces,Relier la servlet et la page d'accueil,DOING
+6,Écrire les tests,Tester les cas normaux et les erreurs,DONE
+7,Préparer la démonstration,Rassembler les scénarios principaux,TODO
+8,Mettre à jour la documentation,Ajouter les consignes de lancement et de déploiement,DOING
+9,Vérifier le déploiement,Contrôler le WAR sur le serveur,TODO
+10,Finaliser la livraison,Relire les changements, puis créer une archive,DONE
