@@ -1,0 +1,141 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    color: #20252b;
+    background: #ffffff;
+    font-family: sans-serif;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem max(1rem, calc((100% - 72rem) / 2));
+    color: #ffffff;
+    background: #20252b;
+}
+
+header nav {
+    display: flex;
+    gap: 1.25rem;
+}
+
+header a {
+    color: inherit;
+    text-decoration: none;
+}
+
+main {
+    flex: 1;
+    width: min(72rem, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: 1.5rem 0;
+}
+
+.task-columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+}
+
+.task-column {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid #cbd2d9;
+    border-radius: 4px;
+}
+
+.task-column article {
+    padding: 0.75rem 0;
+    border-top: 1px solid #e1e5e9;
+}
+
+.task-column article a {
+    font-weight: 600;
+}
+
+.task-form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
+}
+
+.task-form input:not([type="submit"]),
+.task-form textarea,
+.task-form select {
+    width: 100%;
+    max-width: 36rem;
+    padding: 0.55rem;
+    border: 1px solid #aeb8c2;
+    border-radius: 3px;
+    font: inherit;
+}
+
+.task-form textarea {
+    min-height: 7rem;
+    resize: vertical;
+}
+
+.error-message {
+    color: #b42318;
+    font-size: 0.9rem;
+}
+
+.button {
+    margin: 0.5rem 0.5rem 0 0;
+    padding: 0.6rem 1rem;
+    border: 0;
+    border-radius: 3px;
+    color: #ffffff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.button-primary {
+    background: #1769aa;
+}
+
+.button-danger {
+    background: #b42318;
+}
+
+.button-secondary {
+    background: #626b73;
+}
+
+.button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid #f0b429;
+    outline-offset: 2px;
+}
+
+footer {
+    margin-top: auto;
+    padding: 1rem;
+    color: #343a40;
+    background: #e5e7eb;
+    text-align: center;
+}
+
+@media (max-width: 680px) {
+    header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .task-columns {
+        grid-template-columns: 1fr;
+    }
+}

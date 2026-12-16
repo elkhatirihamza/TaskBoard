@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<f:metadata>
+    <f:viewParam name="id" value="#{detailedTask.id}" />
+    <f:viewAction action="#{detailedTask.onload}" />
+</f:metadata>
+<h:head>
+    <title>Task Details | TaskBoard</title>
+    <h:outputStylesheet library="css" name="default.css" />
+</h:head>
+<h:body>
+    <ui:include src="/WEB-INF/header.xhtml" />
+    <ui:fragment rendered="#{detailedTask.taskExists}">
+        <main>
+            <h1>Task Details</h1>
+            <h:form styleClass="task-form">
+                <p>Task #<h:outputText value="#{detailedTask.id}" /></p>
+                <div>
+                    <h:outputLabel for="name" value="Name" />
+                    <h:inputText id="name" value="#{detailedTask.name}" />
+                    <h:message for="name" styleClass="error-message" />
+                </div>
+                <div>
+                    <h:outputLabel for="description" value="Description" />
+                    <h:inputTextarea id="description" value="#{detailedTask.description}" />
+                    <h:message for="description" styleClass="error-message" />
+                </div>
+                <div>
+                    <h:outputLabel for="status" value="Status" />
+                    <h:selectOneMenu id="status" value="#{detailedTask.status}">
+                        <f:selectItems value="#{detailedTask.statuses}" var="taskStatus"
+                                       itemValue="#{taskStatus}" itemLabel="#{taskStatus}" />
+                    </h:selectOneMenu>
+                    <h:message for="status" styleClass="error-message" />
+                </div>
+                <h:commandButton value="Update Task" action="#{detailedTask.update}"
+                                 styleClass="button button-primary" />
+                <h:commandButton value="Delete Task" action="#{detailedTask.delete}"
+                                 immediate="true"
+                                 styleClass="button button-danger" />
+                <h:commandButton value="Cancel" action="tasks?faces-redirect=true"
+                                 immediate="true" styleClass="button button-secondary" />
+            </h:form>
+        </main>
+    </ui:fragment>
+    <ui:fragment rendered="#{not detailedTask.taskExists}">
+        <main>
+            <h:outputText value="This task does not exist." />
+            <h:link outcome="/tasks.xhtml">HOME</h:link>
+        </main>
+    </ui:fragment>
+    <ui:include src="/WEB-INF/footer.xhtml" />
+</h:body>
+</html>

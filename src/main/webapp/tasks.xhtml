@@ -1,10 +1,58 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html">
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
 <h:head>
     <title>TaskBoard</title>
+    <h:outputStylesheet library="css" name="default.css" />
 </h:head>
 <h:body>
-    <h1>TaskBoard</h1>
+    <ui:include src="/WEB-INF/header.xhtml" />
+    <main>
+        <h1>TaskBoard</h1>
+        <div class="task-columns">
+            <section class="task-column">
+                <h2>TODO</h2>
+                <ui:repeat value="#{taskList.todoTasks}" var="task">
+                    <article>
+                        <h:link outcome="/details.xhtml">
+                            <f:param name="id" value="#{task.id}" />
+                            #<h:outputText value="#{task.id}" />
+                            <h:outputText value="#{task.name}" />
+                        </h:link>
+                        <p><h:outputText value="#{task.description}" /></p>
+                    </article>
+                </ui:repeat>
+            </section>
+            <section class="task-column">
+                <h2>DOING</h2>
+                <ui:repeat value="#{taskList.doingTasks}" var="task">
+                    <article>
+                        <h:link outcome="/details.xhtml">
+                            <f:param name="id" value="#{task.id}" />
+                            #<h:outputText value="#{task.id}" />
+                            <h:outputText value="#{task.name}" />
+                        </h:link>
+                        <p><h:outputText value="#{task.description}" /></p>
+                    </article>
+                </ui:repeat>
+            </section>
+            <section class="task-column">
+                <h2>DONE</h2>
+                <ui:repeat value="#{taskList.doneTasks}" var="task">
+                    <article>
+                        <h:link outcome="/details.xhtml">
+                            <f:param name="id" value="#{task.id}" />
+                            #<h:outputText value="#{task.id}" />
+                            <h:outputText value="#{task.name}" />
+                        </h:link>
+                        <p><h:outputText value="#{task.description}" /></p>
+                    </article>
+                </ui:repeat>
+            </section>
+        </div>
+    </main>
+    <ui:include src="/WEB-INF/footer.xhtml" />
 </h:body>
 </html>

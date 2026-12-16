@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>New Task | TaskBoard</title>
+    <h:outputStylesheet library="css" name="default.css" />
+</h:head>
+<h:body>
+    <ui:include src="/WEB-INF/header.xhtml" />
+    <main>
+        <h1>New Task</h1>
+        <h:form styleClass="task-form">
+            <div>
+                <h:outputLabel for="name" value="Name" />
+                <h:inputText id="name" value="#{newTask.name}" />
+                <h:message for="name" styleClass="error-message" />
+            </div>
+            <div>
+                <h:outputLabel for="description" value="Description" />
+                <h:inputTextarea id="description" value="#{newTask.description}" />
+                <h:message for="description" styleClass="error-message" />
+            </div>
+            <div>
+                <h:outputLabel for="status" value="Status" />
+                <h:selectOneMenu id="status" value="#{newTask.status}">
+                    <f:selectItems value="#{newTask.statuses}" var="taskStatus"
+                                   itemValue="#{taskStatus}" itemLabel="#{taskStatus}" />
+                </h:selectOneMenu>
+                <h:message for="status" styleClass="error-message" />
+            </div>
+            <h:commandButton value="Create Task" action="#{newTask.create}"
+                             styleClass="button button-primary" />
+            <h:commandButton value="Cancel" action="tasks?faces-redirect=true"
+                             immediate="true" styleClass="button button-secondary" />
+        </h:form>
+    </main>
+    <ui:include src="/WEB-INF/footer.xhtml" />
+</h:body>
+</html>
